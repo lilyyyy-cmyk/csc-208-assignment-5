@@ -1,7 +1,10 @@
 import unittest
+import sys
 
-from Student import Student
-from Course import Course
+sys.path.append(r"C:\Users\laf28\OneDrive\Documents\GitHub\002-2-intro-objects-lilyyyy-cmyk\src")
+
+from Student import Student #type: ignore
+from Course import Course #type: ignore
 
 class TestCourse(unittest.TestCase):
 
