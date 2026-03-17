@@ -3,8 +3,8 @@ import sys
 
 sys.path.append(r"C:\Users\laf28\OneDrive\Documents\GitHub\002-2-intro-objects-lilyyyy-cmyk\src")
 
-from Student import Student #type: ignore
-from Course import Course #type: ignore
+from Student import Student 
+from Course import Course 
 
 class TestCourse(unittest.TestCase):
 
