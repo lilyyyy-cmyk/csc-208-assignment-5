@@ -2,11 +2,14 @@ from flask import Flask, request, jsonify
 from Registrar import Registrar 
 
 app = Flask(__name__)
+registrar = Registrar()
 
 ## ---------------Insert your code here---------------
 @app.route('/')
 def campus_simulator():
-    return """<html><body>"""
+    return """<html><body>
+        <h1>Campus Simulator</h1>
+        </body></html>"""
 
 @app.route('/create_student')
 def create_student():
