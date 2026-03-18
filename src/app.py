@@ -1,13 +1,13 @@
 from flask import Flask, request, jsonify
-import sys
-
-sys.path.append(r"C:\Users\laf28\OneDrive\Documents\GitHub\002-2-intro-objects-lilyyyy-cmyk\src")
-
 from Registrar import Registrar 
 
 app = Flask(__name__)
 
 ## ---------------Insert your code here---------------
+@app.route('/')
+def campus_simulator():
+    return """<html><body>"""
+
 @app.route('/create_student')
 def create_student():
     sid = request.args.get('sid', None)
@@ -18,14 +18,24 @@ def create_student():
             success = registrar.create_student(sid, name)
             if success:
                 return jsonify({
-                                'status': 'Success',
-                                'message': sid 'created'
+                    "status": "success",
+                    "message": sid + "created"
                 })
-            else: "Error"
+            else:
+                return jsonify({
+                    "status": "error",
+                    "Message": sid + "not created"
+                })
         except:
-            return "Error - Already Exists"
+            return jsonify({
+                "status": "error",
+                "message": sid + "already exists"
+            })
     else:
-        return "Error - Missing Argument"
+        return jsonify({
+            "status": "error",
+            "message": "missing arguments"
+        })
 
 if __name__ == "__main__":
     # Launch the Flask dev server
