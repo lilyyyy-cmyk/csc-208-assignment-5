@@ -7,9 +7,31 @@ registrar = Registrar()
 ## ---------------Insert your code here---------------
 @app.route('/')
 def campus_simulator():
-    return """<html><body>
+    return HOME_HTML
+    
+HOME_HTML = """
+    <html><body>
+        <div align="center">
         <h1>Campus Simulator</h1>
-        </body></html>"""
+        <h2>Welcome to the Campus Simulator!</h2>
+        <h3>Please Refer to the Options Below</h3><br>
+        <form action="/input">
+            Enter Your Name: <input type='text' name='username'><br>
+            Enter
+    </body></html>
+    """
+
+@app.route('/input')
+def initial_input():
+    username = request.args.get('username', '')
+    
+    return INPUT_HTML
+
+INPUT_HTML = """
+    <html><body>
+        ...
+    </body></html>
+    """
 
 @app.route('/create_student')
 def create_student():
