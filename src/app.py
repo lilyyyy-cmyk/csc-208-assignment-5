@@ -15,21 +15,14 @@ HOME_HTML = """
         <h1>Campus Simulator</h1>
         <h2>Welcome to the Campus Simulator!</h2>
         <h3>Please Refer to the Options Below</h3><br>
-        <form action="/input">
+        <form action="/create_student">
             Enter Your Name: <input type='text' name='username'><br>
-            Enter
-    </body></html>
-    """
-
-@app.route('/input')
-def initial_input():
-    username = request.args.get('username', '')
-    
-    return INPUT_HTML
-
-INPUT_HTML = """
-    <html><body>
-        ...
+            <input type='submit' value='Continue'>
+        </form>
+        <form action="/create_course">
+            Enter Course Name: <input type='text' name=''><br>
+            <input type='submit' value='Continue'>
+        </form>
     </body></html>
     """
 
@@ -55,6 +48,36 @@ def create_student():
             return jsonify({
                 "status": "error",
                 "message": sid + "already exists"
+            })
+    else:
+        return jsonify({
+            "status": "error",
+            "message": "missing arguments"
+        })
+    
+@app.route('/create_course')
+def create_course():
+    code = request.args.get('code', None)
+    title = request.args.get('title', None)
+    capacity = request.args.get('capacity', None)
+
+    if code and title and capacity:
+        try:
+            success = registrar.create_course(code, title, capacity)
+            if success:
+                return jsonify({
+                    "status": "success",
+                    "message": code + "created"
+                })
+            else:
+                return jsonify({
+                    "status": "error",
+                    "message": code + "not created"
+                })
+        except:
+            return jsonify({
+                "status": "error",
+                "message": code + "already exists"
             })
     else:
         return jsonify({
