@@ -47,30 +47,30 @@ class Registrar:
         del self.courses[code]
         return True
 
-    def enroll(self, sid, course_code):
+    def enroll(self, sid, code):
         if sid not in self.students:
             raise ValueError("Student Does not Exist")
         
-        if course_code not in self.courses:
+        if code not in self.courses:
             raise ValueError("Course With Code Does not Exist")
         
         student = self.students[sid]
-        course = self.courses[course_code]
+        course = self.courses[code]
 
         if course.enroll_student(student):
             student.enroll_course(course)
             return True
         return False
 
-    def drop(self, sid, course_code):
+    def drop(self, sid, code):
         if sid not in self.students:
             raise ValueError("Student Does not Exist")
         
-        if course_code not in self.courses:
+        if code not in self.courses:
             raise ValueError("Course Does not Exist")
         
         student = self.students[sid]
-        course = self.courses[course_code]
+        course = self.courses[code]
 
         if course.drop_student(student):
             student.drop_course(course)

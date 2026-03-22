@@ -14,14 +14,34 @@ HOME_HTML = """
         <div align="center">
         <h1>Campus Simulator</h1>
         <h2>Welcome to the Campus Simulator!</h2>
-        <h3>Please Refer to the Options Below</h3><br>
+        <h3>Please Refer to the Options Below:</h3><br>
+        
         <form action="/create_student">
-            Enter Your Name: <input type='text' name='username'><br>
+            Enter Your Name: <input type='text' name='name'><br>
             <input type='submit' value='Continue'>
         </form>
+        
         <form action="/create_course">
-            Enter Course Name: <input type='text' name=''><br>
+            Enter Course Name: <input type='text' name='title'><br>
             <input type='submit' value='Continue'>
+        </form>
+
+        <form action="/enroll">
+            Choose a Student to Enroll: <input type='checkbox' name=''><br>
+            <input type='submit' value='Continue'>
+        </form>
+
+        <form action="/drop">
+            Choose a Student to Drop: <input type='' name=''><br>
+            <input type='submit' value='Continue'>
+        </form>
+
+        <form action="/view_students">
+            <input type='button' value='View Students'>
+        </form>
+
+        <form action="/view_courses">
+            <input type='button' value='View Courses'>
         </form>
     </body></html>
     """
@@ -84,6 +104,36 @@ def create_course():
             "status": "error",
             "message": "missing arguments"
         })
+    
+@app.route("/enroll")
+def enroll():
+    sid = request.args.get('sid', None)
+    code = request.args.get('code', None)
+
+    if sid and code:
+        try:
+            success = registrar.enroll(sid, code)
+            if success:
+                return jsonify({
+                    "status": "success",
+                    "message": sid + "enrolled in course" + code
+                })
+            else:
+                return jsonify({
+                    "status": "error",
+                    "message": sid + "not enrolled course" + code
+                })
+        except:
+            return jsonify({
+                "status": "error",
+                "message": sid + "already enrolled in course" + code
+            })
+    else:
+        return jsonify({
+            "status": "error",
+            "message": "missing arguments"
+        })
+
 
 if __name__ == "__main__":
     # Launch the Flask dev server
