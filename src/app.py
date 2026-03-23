@@ -16,32 +16,38 @@ HOME_HTML = """
         <h2>Welcome to the Campus Simulator!</h2>
         <h3>Please Refer to the Options Below:</h3><br>
         
+        <h4>Create Student:</h4>
         <form action="/create_student">
             Enter Your Name: <input type='text' name='name'><br>
-            <input type='submit' value='Continue'>
+            <input type='submit' value='Create'>
         </form>
         
+        <h4>Create Course:</h4>
         <form action="/create_course">
             Enter Course Name: <input type='text' name='title'><br>
-            <input type='submit' value='Continue'>
+            <input type='submit' value='Create'>
         </form>
 
+        <h4>Enroll Student:</h4>
         <form action="/enroll">
-            Choose a Student to Enroll: <select><br>
-                <option value=''>--Select an Option--</option>
-                <
-            <input type='submit' value='Continue'>
+            Student ID: <input type='text' name='sid'><br>
+            Course Code: <input type='text' name='code'><br>
+            <input type='submit' value='Enroll'>
         </form>
 
+        <h4>Drop Student:</h4>
         <form action="/drop">
-            Choose a Student to Drop: <input type='' name=''><br>
+            Student ID: <input type='text' name='sid'><br>
+            Course Code: <input type='text' name='code'><br>
             <input type='submit' value='Continue'>
         </form>
 
+        <h4>View Students:</h4>
         <form action="/view_students">
             <input type='button' value='View Students'>
         </form>
 
+        <h4>View Courses:</h4>
         <form action="/view_courses">
             <input type='button' value='View Courses'>
         </form>
