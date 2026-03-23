@@ -27,7 +27,9 @@ HOME_HTML = """
         </form>
 
         <form action="/enroll">
-            Choose a Student to Enroll: <input type='checkbox' name=''><br>
+            Choose a Student to Enroll: <select><br>
+                <option value=''>--Select an Option--</option>
+                <
             <input type='submit' value='Continue'>
         </form>
 
@@ -57,17 +59,17 @@ def create_student():
             if success:
                 return jsonify({
                     "status": "success",
-                    "message": sid + "created"
+                    "message": sid + " created"
                 })
             else:
                 return jsonify({
                     "status": "error",
-                    "Message": sid + "not created"
+                    "Message": sid + " not created"
                 })
-        except:
+        except ValueError as e:
             return jsonify({
                 "status": "error",
-                "message": sid + "already exists"
+                "message": str(e)
             })
     else:
         return jsonify({
@@ -79,7 +81,7 @@ def create_student():
 def create_course():
     code = request.args.get('code', None)
     title = request.args.get('title', None)
-    capacity = request.args.get('capacity', None)
+    capacity = int(request.args.get('capacity', None))
 
     if code and title and capacity:
         try:
@@ -87,17 +89,17 @@ def create_course():
             if success:
                 return jsonify({
                     "status": "success",
-                    "message": code + "created"
+                    "message": code + " created"
                 })
             else:
                 return jsonify({
                     "status": "error",
-                    "message": code + "not created"
+                    "message": code + " not created"
                 })
-        except:
+        except ValueError as e:
             return jsonify({
                 "status": "error",
-                "message": code + "already exists"
+                "message": str(e)
             })
     else:
         return jsonify({
@@ -116,17 +118,90 @@ def enroll():
             if success:
                 return jsonify({
                     "status": "success",
-                    "message": sid + "enrolled in course" + code
+                    "message": sid + " enrolled in course " + code
                 })
             else:
                 return jsonify({
                     "status": "error",
-                    "message": sid + "not enrolled course" + code
+                    "message": sid + " not enrolled course " + code
                 })
-        except:
+        except ValueError as e:
             return jsonify({
                 "status": "error",
-                "message": sid + "already enrolled in course" + code
+                "message": str(e)
+            })
+    else:
+        return jsonify({
+            "status": "error",
+            "message": "missing arguments"
+        })
+    
+@app.route('/drop')
+def drop():
+    sid = request.args.get('sid', None)
+    code = request.args.get('code', None)
+
+    if sid and code:
+        try:
+            success = registrar.drop(sid, code)
+            if success:
+                return jsonify({
+                    "status": "success",
+                    "message": sid + " dropped from course " + code
+                })
+            else:
+                return jsonify({
+                    "status": "error",
+                    "message": sid + " was not enrolled in course " + code
+                })
+        except ValueError as e:
+            return jsonify({
+                "status": "error",
+                "message": str(e)
+            })
+    else:
+        return jsonify({
+            "status": "error",
+            "message": "missing arguments"
+        })
+    
+@app.route('/remove_student')
+def remove_student():
+    sid = request.args.get('sid', None)
+
+    if sid:
+        success = registrar.remove_student(sid)
+        if success:
+            return jsonify({
+                "status": "success",
+                "message": sid + " removed"
+            })
+        else:
+            return jsonify({
+                "status": "error",
+                "message": sid + " not found"
+            })
+    else:
+        return jsonify({
+            "status": "error",
+            "message": "missing arguments"
+        })
+    
+@app.route('/remove_course')
+def remove_course():
+    code = request.args.get('code', None)
+
+    if code:
+        success = registrar.remove_course(code)
+        if success:
+            return jsonify({
+                "status": "success",
+                "message": code + " removed"
+            })
+        else:
+            return jsonify({
+                "status": "error",
+                "message": code + " not found"
             })
     else:
         return jsonify({
@@ -134,6 +209,30 @@ def enroll():
             "message": "missing arguments"
         })
 
+@app.route('/view_students')
+def view_students():
+    students = registrar.get_students()
+    return jsonify({
+        "status": "success",
+        "students": [
+            {"id": s.id, "name": s.name,
+             "courses": [c.get_code() for c in s.get_courses()]}
+             for s in students
+        ]
+    })
+
+@app.route('/view_courses')
+def view_courses():
+    courses = registrar.get_courses()
+    return jsonify({
+        "status": "success",
+        "courses": [
+            {"code": c.get_code(), "title": c.get_title(),
+             "capacity": c.get_capacity(),
+             "enrolled": len(c.get_students())}
+             for c in courses
+        ]
+    })
 
 if __name__ == "__main__":
     # Launch the Flask dev server
