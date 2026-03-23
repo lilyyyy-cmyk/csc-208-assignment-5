@@ -10,20 +10,25 @@ def campus_simulator():
     return HOME_HTML
     
 HOME_HTML = """
-    <html><body>
+    <html><body style='background-color:SeaShell'>
         <div align="center">
-        <h1>Campus Simulator</h1>
-        <h2>Welcome to the Campus Simulator!</h2>
-        <h3>Please Refer to the Options Below:</h3><br>
+        <h1 style="border:2px solid MidnightBlue; color: SkyBlue;
+          font-family: 'Copperplate', fantasy;">Campus Simulator</h1>
+        <h2 style="background-color:MidnightBlue; color: SkyBlue;
+          font-family: 'Copperplate', fantasy;">Welcome to the Campus Simulator!</h2>
+        <h3 style="background-color:MidnightBlue; color: SkyBlue;
+          font-family: 'Copperplate', fantasy;">Please Refer to the Options Below:</h3><br>
         
-        <h4>Create Student:</h4>
+        <h4 style="border:2px solid MidnightBlue; color: SkyBlue;
+          font-family: 'Copperplate', fantasy;">Create Student:</h4>
         <form action="/create_student">
             Enter Your Student ID: <input type='text' name='sid'><br>
             Enter Your Name: <input type='text' name='name'><br>
             <input type='submit' value='Create'>
         </form>
         
-        <h4>Create Course:</h4>
+        <h4 style="border:2px solid MidnightBlue; color: SkyBlue;
+          font-family: 'Copperplate', fantasy;">Create Course:</h4>
         <form action="/create_course">
             Enter Course Code: <input type='text' name='code'><br>
             Enter Course Title: <input type='text' name='title'><br>
@@ -31,26 +36,30 @@ HOME_HTML = """
             <input type='submit' value='Create'>
         </form>
 
-        <h4>Enroll Student:</h4>
+        <h4 style="border:2px solid MidnightBlue; color: SkyBlue;
+          font-family: 'Copperplate', fantasy;">Enroll Student:</h4>
         <form action="/enroll">
             Student ID: <input type='text' name='sid'><br>
             Course Code: <input type='text' name='code'><br>
             <input type='submit' value='Enroll'>
         </form>
 
-        <h4>Drop Student:</h4>
+        <h4 style="border:2px solid MidnightBlue; color: SkyBlue;
+          font-family: 'Copperplate', fantasy;">Drop Student:</h4>
         <form action="/drop">
             Student ID: <input type='text' name='sid'><br>
             Course Code: <input type='text' name='code'><br>
             <input type='submit' value='Drop'>
         </form>
 
-        <h4>View Students:</h4>
+        <h4 style="border:2px solid MidnightBlue; color: SkyBlue;
+          font-family: 'Copperplate', fantasy;">View Students:</h4>
         <form action="/view_students">
             <input type='submit' value='View Students'>
         </form>
 
-        <h4>View Courses:</h4>
+        <h4 style="border:2px solid MidnightBlue; color: SkyBlue;
+          font-family: 'Copperplate', fantasy;">View Courses:</h4>
         <form action="/view_courses">
             <input type='submit' value='View Courses'>
         </form>
