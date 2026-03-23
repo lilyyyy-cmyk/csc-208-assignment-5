@@ -18,13 +18,16 @@ HOME_HTML = """
         
         <h4>Create Student:</h4>
         <form action="/create_student">
+            Enter Your Student ID: <input type='text' name='sid'><br>
             Enter Your Name: <input type='text' name='name'><br>
             <input type='submit' value='Create'>
         </form>
         
         <h4>Create Course:</h4>
         <form action="/create_course">
-            Enter Course Name: <input type='text' name='title'><br>
+            Enter Course Code: <input type='text' name='code'><br>
+            Enter Course Title: <input type='text' name='title'><br>
+            Enter Capacity of Course: <input type='text' name='capacity'><br>
             <input type='submit' value='Create'>
         </form>
 
@@ -39,7 +42,7 @@ HOME_HTML = """
         <form action="/drop">
             Student ID: <input type='text' name='sid'><br>
             Course Code: <input type='text' name='code'><br>
-            <input type='submit' value='Continue'>
+            <input type='submit' value='Drop'>
         </form>
 
         <h4>View Students:</h4>
@@ -87,11 +90,11 @@ def create_student():
 def create_course():
     code = request.args.get('code', None)
     title = request.args.get('title', None)
-    capacity = int(request.args.get('capacity', None))
+    capacity = request.args.get('capacity', None)
 
     if code and title and capacity:
         try:
-            success = registrar.create_course(code, title, capacity)
+            success = registrar.create_course(code, title, int(capacity))
             if success:
                 return jsonify({
                     "status": "success",
