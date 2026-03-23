@@ -47,12 +47,12 @@ HOME_HTML = """
 
         <h4>View Students:</h4>
         <form action="/view_students">
-            <input type='button' value='View Students'>
+            <input type='submit' value='View Students'>
         </form>
 
         <h4>View Courses:</h4>
         <form action="/view_courses">
-            <input type='button' value='View Courses'>
+            <input type='submit' value='View Courses'>
         </form>
     </body></html>
     """
